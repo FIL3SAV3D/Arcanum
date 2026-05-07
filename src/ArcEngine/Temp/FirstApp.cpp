@@ -63,7 +63,7 @@ public:
 
 		msgtest >> test;
 
-		std::cout << static_cast<int>(msgtest.header.id) << "\n" << test << "\n";
+		//std::cout << static_cast<int>(msgtest.header.id) << "\n" << test << "\n";
 
 		Send(msg);
 	}
@@ -267,15 +267,6 @@ namespace arc
 
 	void arc::cFirstApp::run()
 	{
-		//if(!NetClient.IsConnected())
-		//{
-		//	NetClient.Disconnect();
-		//	Sleep(1500);
-		//	ServerInst = std::make_shared<ServerInstance>(60000);
-		//	Sleep(1500);
-		//	NetClient.Connect(asio::ip::host_name(), 60000);
-		//}
-
 		printf("FirstApp Run\n");
 
 		std::vector<std::unique_ptr<cBuffer>> uboBuffers(arcSwapChain::MAX_FRAMES_IN_FLIGHT);
@@ -364,7 +355,7 @@ namespace arc
 			glfwSetInputMode(arc_window.getGLFWWindow(), GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
 
 		CustomClient NetClient;
-		NetClient.Connect("172.16.201.70", 60000);
+		NetClient.Connect(asio::ip::host_name(), 60000);
 
 		//arc::net::Message<ServerClientMsg> SyncMsg;
 		//auto pos = coordinator.GetComponent<TransformComponent>(user->EntityID);

@@ -6,7 +6,7 @@ namespace arc
 		EntityID(coordinator.CreateEntity())
 	{
 		coordinator.AddComponent(EntityID, TransformComponent());
-		coordinator.AddComponent(EntityID, ModelComponent(defaultModel));
+		coordinator.AddComponent(EntityID, ModelComponent{ defaultModel });
 
 	}
 
