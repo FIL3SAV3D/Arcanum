@@ -7,6 +7,8 @@
 #include <stb_image.h>
 #include <ArcEngine/Graphics/CameraData.h>
 
+#include <ArcEngine/Util/Filepath.h>
+
 void ArcEngine::OpenGLGraphics::Create(const Window& _Window)
 {
     const auto& screenSize = _Window.GetScreenSize();
@@ -66,9 +68,12 @@ void ArcEngine::OpenGLGraphics::Create(const Window& _Window)
         glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(2 * sizeof(float)));
     }
 
+    Filepath pather;
+    auto path = pather.FindAssetFolder();
+
     blinn = std::make_unique<Shader>(
-        "F:\\PersonalProjects\\Arcanum\\Source\\RES_Shaders\\ShadersOpenGL\\Source\\Shaders\\blinnPhong.vert",
-        "F:\\PersonalProjects\\Arcanum\\Source\\RES_Shaders\\ShadersOpenGL\\Source\\Shaders\\blinnPhong.frag"
+        std::string(path + std::string("\\Shaders\\blinnPhong.vert")).c_str(),
+        std::string(path + std::string("\\Shaders\\blinnPhong.frag")).c_str()
     );
 
     glGenBuffers(1, &cameraUBO);

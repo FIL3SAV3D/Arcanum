@@ -10,7 +10,9 @@
 
 void AssetManager::Create()
 {
-    m_AssetFolderFilePath = Filepath::FindAssetFolder();
+    Filepath pather;
+
+    m_AssetFolderFilePath = pather.FindAssetFolder();
     m_SerializedAssetFolderFilePath = std::string(m_AssetFolderFilePath).append("\\SerializedAssets");
     //DeserializeAssets();
     ScanAssetFolder();

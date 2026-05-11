@@ -5,11 +5,13 @@
 
 #include <fmt/core.h>
 
+#include <string>
+
 
 class Filepath
 {
 public:
-    static std::string FindAssetFolder()
+    std::string FindAssetFolder()
     {
         std::string directory{};
 
@@ -48,7 +50,7 @@ public:
         return directory;
     }
 
-    static std::filesystem::path FindDataFolder()
+    std::filesystem::path FindDataFolder()
     {
         std::string directory{};
 
@@ -88,6 +90,6 @@ public:
     }
 
 public:
-    static std::string assetFolderDirectory;
-    static std::string dataDirectory;
+    std::string assetFolderDirectory;
+    std::string dataDirectory;
 };
