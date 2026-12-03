@@ -35,6 +35,10 @@ group "03_ArcEngine"
 	include "Source/03_ArcEngine/Build-ArcEngine.lua"
 group ""
 
+group "04_Core"
+	include "Source/04_Core/Build-Core.lua"
+group ""
+
 group "RES_Shaders"
 	include "Source/RES_Shaders/ShadersOpenGL/Build-ShadersOpenGL.lua"
 	include "Source/RES_Shaders/ShadersVulkan/Build-ShadersVulkan.lua"
